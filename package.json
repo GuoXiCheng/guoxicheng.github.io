@@ -11,17 +11,24 @@
     "code": "ts-node"
   },
   "devDependencies": {
-    "@vuepress/bundler-vite": "2.0.0-rc.13",
-    "@vuepress/plugin-prismjs": "2.0.0-rc.34",
-    "@vuepress/plugin-register-components": "2.0.0-rc.34",
-    "@vuepress/plugin-remove-pwa": "2.0.0-rc.34",
+    "@vue/repl": "^4.7.2",
+    "@vuepress/bundler-vite": "2.0.0-rc.33",
+    "@vuepress/plugin-prismjs": "2.0.0-rc.144",
+    "@vuepress/plugin-pwa": "^2.0.0-rc.144",
+    "@vuepress/plugin-register-components": "2.0.0-rc.143",
+    "@vuepress/plugin-remove-pwa": "2.0.0-rc.144",
+    "chart.js": "^4.6.3",
+    "echarts": "^6.1.0",
+    "flowchart.ts": "^4.0.0",
     "mermaid": "^10.8.0",
+    "sass-embedded": "^1.109.0",
+    "sass-loader": "^17.1.1",
     "ts-node": "^10.9.1",
     "typescript": "^5.2.2",
-    "vue": "^3.4.27",
-    "vuepress": "2.0.0-rc.13",
-    "vuepress-plugin-md-enhance": "2.0.0-rc.48",
-    "vuepress-plugin-search-pro": "2.0.0-rc.48",
-    "vuepress-theme-hope": "2.0.0-rc.48"
+    "vue": "^3.5.47",
+    "vuepress": "2.0.0-rc.33",
+    "vuepress-plugin-md-enhance": "2.0.0-rc.112",
+    "vuepress-plugin-search-pro": "2.0.0-rc.59",
+    "vuepress-theme-hope": "2.0.0-rc.112"
   }
 }

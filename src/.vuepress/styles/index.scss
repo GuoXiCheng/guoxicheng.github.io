@@ -1,4 +1,43 @@
-// place your custom styles here
-.theme-hope-content p {
-  // text-indent: 20px;
+.vp-project-home {
+  .vp-hero-info-wrapper {
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .vp-hero-info {
+    gap: 2rem;
+    justify-content: flex-start;
+    padding-block: 4rem;
+  }
+
+  .vp-hero-image {
+    width: 8rem;
+    height: 8rem;
+    margin: 0;
+    border-radius: 1.5rem;
+    object-fit: contain;
+  }
+
+  .vp-hero-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.2;
+  }
+
+  #main-description {
+    margin-block: 0.75rem;
+    font-size: 1.15rem;
+  }
+
+  .vp-hero-actions {
+    margin: 1rem -0.5rem 0;
+  }
+
+  .vp-hero-action {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 719px) {
+  .vp-project-home .vp-hero-image {
+    margin: 0 auto 1.5rem;
+  }
 }

@@ -15,10 +15,7 @@ export default hopeTheme({
   editLink: false,
   pageInfo: ["Date", "Word", "Tag"],
 
-  iconAssets: [
-    "fontawesome-with-brands",
-    "//at.alicdn.com/t/c/font_4381716_dtn01hmwmvf.css",
-  ],
+  iconAssets: ["fontawesome-with-brands", "//at.alicdn.com/t/c/font_4381716_dtn01hmwmvf.css"],
 
   logo: "/logo.png",
 
@@ -86,8 +83,7 @@ export default hopeTheme({
       imgSize: true,
       include: {
         resolvePath: (filePath: string, cwd: string | null) => {
-          if (filePath.startsWith("@src"))
-            return filePath.replace("@src", path.resolve(__dirname, ".."));
+          if (filePath.startsWith("@src")) return filePath.replace("@src", path.resolve(__dirname, ".."));
 
           return filePath;
         },
@@ -174,6 +170,6 @@ export default hopeTheme({
       updatedTime: true,
       createdTime: true,
     },
-    searchPro: true,
+    slimsearch: true,
   },
 });

@@ -138,7 +138,7 @@ const projects = [
   flex-direction: column;
   min-width: 0;
   padding: 1.5rem;
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--vp-c-border);
   border-radius: 1rem;
   background: var(--bg-color);
   transition: border-color 0.2s ease, transform 0.2s ease;
@@ -200,7 +200,7 @@ const projects = [
   flex-wrap: wrap;
   gap: 1rem;
   padding-top: 1rem;
-  border-top: 1px solid var(--border-color);
+  border-top: 1px solid var(--vp-c-border);
   font-size: 0.85rem;
   font-weight: 600;
 }

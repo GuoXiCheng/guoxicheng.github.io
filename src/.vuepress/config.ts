@@ -2,7 +2,6 @@ import { viteBundler } from "@vuepress/bundler-vite";
 import { defineUserConfig } from "vuepress";
 import theme from "./theme.js";
 import { registerComponentsPlugin } from "@vuepress/plugin-register-components";
-import { removePwaPlugin } from "@vuepress/plugin-remove-pwa";
 import { getDirname, path } from "@vuepress/utils";
 
 const __dirname = getDirname(import.meta.url);
@@ -32,7 +31,6 @@ export default defineUserConfig({
     registerComponentsPlugin({
       componentsDir: path.resolve(__dirname, "./components"),
     }),
-    removePwaPlugin({}),
   ],
 
   // Enable it with pwa

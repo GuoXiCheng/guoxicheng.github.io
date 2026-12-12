@@ -3,52 +3,64 @@ const projects = [
   {
     name: "我的书架",
     category: "阅读与思考",
-    description: "我的读书笔记和推荐书单。",
+    description: "我的读书笔记和推荐书单",
     image: "/assets/image/book-shelf.png",
     link: "https://book.guoxicheng.top/",
   },
   {
     name: "基金净值分位",
     category: "微信小程序",
-    description: "查询指数基金百分位数，低位买入，高位卖出。",
+    description: "指数基金历史净值分位查询、当日预估收益展示",
     image: "/assets/image/quantile-of-net-worth.png",
     link: "https://fund.guoxicheng.top/",
   },
   {
     name: "JSFullStack",
     category: "知识与文档",
-    description: "JavaScript 全栈知识体系。",
+    description: "JavaScript 全栈知识体系",
     image: "/assets/image/js-fullstack-icon.png",
     link: "https://js.guoxicheng.top",
     source: "https://github.com/GuoXiCheng/JSFullStack",
     badges: [
       { url: "https://img.shields.io/github/stars/GuoXiCheng/JSFullStack", alt: "JSFullStack GitHub Star 数" },
-      { url: "https://img.shields.io/github/languages/top/GuoXiCheng/JSFullStack?cacheSeconds=300", alt: "JSFullStack 仓库主要语言" },
+      {
+        url: "https://img.shields.io/github/languages/top/GuoXiCheng/JSFullStack?cacheSeconds=300",
+        alt: "JSFullStack 仓库主要语言",
+      },
     ],
   },
   {
     name: "TinyCRUD",
     category: "开源工具",
-    description: "基于 Issue API 的轻量级数据存储库。",
+    description: "基于 Issue API 的轻量级数据存储库",
     image: "/assets/image/tiny-crud-docs/tiny-crud-icon.png",
     link: "https://tinycrud.guoxicheng.top/",
     source: "https://github.com/GuoXiCheng/TinyCRUD",
     badges: [
       { url: "https://img.shields.io/github/stars/GuoXiCheng/TinyCRUD", alt: "TinyCRUD GitHub Star 数" },
-      { url: "https://img.shields.io/npm/dt/tiny-crud?label=npm%20downloads%20%28total%29", alt: "TinyCRUD npm 累计下载量" },
-      { url: "https://img.shields.io/github/languages/top/GuoXiCheng/TinyCRUD?cacheSeconds=300", alt: "TinyCRUD 仓库主要语言" },
+      {
+        url: "https://img.shields.io/npm/dt/tiny-crud?label=npm%20downloads%20%28total%29",
+        alt: "TinyCRUD npm 累计下载量",
+      },
+      {
+        url: "https://img.shields.io/github/languages/top/GuoXiCheng/TinyCRUD?cacheSeconds=300",
+        alt: "TinyCRUD 仓库主要语言",
+      },
     ],
   },
   {
     name: "SKIP",
     category: "Android 应用",
-    description: "基于 Android 无障碍服务的自动跳过开屏广告 App。",
+    description: "基于 Android 无障碍服务的自动跳过开屏广告 App",
     image: "/assets/image/skip-docs/skip-icon.png",
     link: "https://skip.guoxicheng.top",
     source: "https://github.com/GuoXiCheng/SKIP",
     badges: [
       { url: "https://img.shields.io/github/stars/GuoXiCheng/SKIP", alt: "SKIP GitHub Star 数" },
-      { url: "https://img.shields.io/github/downloads/GuoXiCheng/SKIP/total?label=downloads%20%28total%29", alt: "SKIP GitHub Releases 累计下载量" },
+      {
+        url: "https://img.shields.io/github/downloads/GuoXiCheng/SKIP/total?label=downloads%20%28total%29",
+        alt: "SKIP GitHub Releases 累计下载量",
+      },
       { url: "https://img.shields.io/github/languages/top/GuoXiCheng/SKIP?cacheSeconds=300", alt: "SKIP 仓库主要语言" },
     ],
   },
@@ -56,7 +68,7 @@ const projects = [
 </script>
 
 <template>
-  <section class="home-projects" aria-labelledby="projects-title">
+  <section id="home-projects" class="home-projects" aria-labelledby="projects-title">
     <div class="projects-heading">
       <div>
         <p class="eyebrow">SELECTED WORKS</p>
@@ -78,12 +90,8 @@ const projects = [
           <img v-for="badge in project.badges" :key="badge.url" :src="badge.url" :alt="badge.alt" loading="lazy" />
         </div>
         <div class="project-links">
-          <a :href="project.link" target="_blank" rel="noopener noreferrer">
-            访问项目
-          </a>
-          <a v-if="project.source" :href="project.source" target="_blank" rel="noopener noreferrer">
-            GitHub
-          </a>
+          <a :href="project.link" target="_blank" rel="noopener noreferrer"> 访问项目 </a>
+          <a v-if="project.source" :href="project.source" target="_blank" rel="noopener noreferrer"> GitHub </a>
         </div>
       </article>
     </div>
@@ -92,7 +100,7 @@ const projects = [
 
 <style scoped>
 .home-projects {
-  padding: 2rem 0 4rem;
+  padding: calc(var(--navbar-height) + 2rem) 0 4rem;
 }
 
 .projects-heading {
@@ -141,7 +149,9 @@ const projects = [
   border: 1px solid var(--vp-c-border);
   border-radius: 1rem;
   background: var(--bg-color);
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .project-card:hover {

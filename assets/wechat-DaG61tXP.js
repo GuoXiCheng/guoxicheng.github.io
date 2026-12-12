@@ -1,0 +1,1 @@
+var e=`/assets/image/tiny-crud-docs/github.svg`,t=`/assets/image/tiny-crud-docs/gitlab.svg`,n=`/assets/image/tiny-crud-docs/gitee.svg`,r=`/assets/image/tiny-crud-docs/wechat.svg`;export{e as i,n,t as r,r as t};

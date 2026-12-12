@@ -1,1 +1,27 @@
-self.addEventListener("install",(()=>self.skipWaiting())),self.addEventListener("activate",(()=>{const e=["workbox","precache-v2","undefined"!=typeof registration?registration.scope:""].filter((e=>e&&e.length>0)).join("-");self.caches.open(e).then((e=>e.keys())).then((e=>e.forEach((e=>cache.delete(e))))).then((()=>{self.clients.claim().then((()=>{})).then((()=>self.registration.unregister())).then((()=>self.clients.matchAll())).then((e=>e.forEach((e=>e.navigate(e.url)))))}))}));
+
+self.addEventListener('install', () => {
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', async (event) => {
+  try {
+    await self.clients.claim();
+    await self.registration.unregister();
+
+    const cachePatterns = [].map((pattern) => new RegExp(pattern));
+
+    const cacheKeys = await self.caches.keys();
+    const deletionPromises = cacheKeys
+      .filter((name) => !cachePatterns.length || cachePatterns.some((pattern) => pattern.test(name)))
+      .map((name) => self.caches.delete(name));
+    await Promise.all(deletionPromises);
+
+    const clients = await self.clients.matchAll({ type: 'window' });
+
+    clients.forEach((client) => {
+      client.navigate(client.url);
+    });
+  } catch (error) {
+    console.error('Error during deactivation and cleanup:', error);
+  }
+});

@@ -39,7 +39,11 @@ export default defineUserConfig({
   shouldPrefetch: false,
 
   bundler: viteBundler({
-    viteOptions: {},
+    viteOptions: {
+      ssr: {
+        noExternal: [/^@vuepress\/(?:search-helper|theme-helper)(?:\/|$)/],
+      },
+    },
     vuePluginOptions: {},
   }),
 });

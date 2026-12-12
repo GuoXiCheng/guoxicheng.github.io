@@ -1,4 +1,13 @@
-// place your custom styles here
-.theme-hope-content p {
-  // text-indent: 20px;
+.vp-project-home {
+  .vp-hero-info-wrapper {
+    min-height: calc(100vh - var(--navbar-height));
+    min-height: calc(100dvh - var(--navbar-height));
+    border-bottom: 1px solid var(--border-color);
+  }
+}
+
+@media (max-width: 719px) {
+  .vp-project-home .vp-hero-image {
+    margin: 0 auto 1.5rem;
+  }
 }

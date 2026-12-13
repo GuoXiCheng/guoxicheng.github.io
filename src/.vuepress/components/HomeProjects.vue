@@ -1,31 +1,64 @@
 <script setup>
 const projects = [
   {
+    name: "SKIP",
+    category: "Android 应用",
+    description: "基于 Android 无障碍服务的自动跳过开屏广告 App",
+    image: "/assets/image/skip-docs/skip-icon.png",
+    link: "https://skip.guoxicheng.top",
+    source: "https://github.com/GuoXiCheng/SKIP",
+    badges: [
+      { url: "https://img.shields.io/github/stars/GuoXiCheng/SKIP", alt: "SKIP GitHub Star 数" },
+      { url: "https://img.shields.io/github/languages/top/GuoXiCheng/SKIP?cacheSeconds=300", alt: "SKIP 仓库主要语言" },
+    ],
+  },
+  {
+    name: "微信搜一搜：小诚养基",
+    category: "微信小程序",
+    description: "指数基金历史净值分位查询、当日预估收益展示",
+    image: "/assets/image/mini-program.png",
+    link: "https://fund.guoxicheng.top/",
+    badges: [
+      {
+        url: "https://img.shields.io/badge/WeChat-Mini%20Program-07C160?logo=wechat&logoColor=white",
+        alt: "微信小程序",
+      },
+      {
+        url: "https://img.shields.io/badge/Framework-uni--app-2B9939",
+        alt: "Framework: uni-app",
+        logo: "https://qiniu-web-assets.dcloud.net.cn/unidoc/zh/icon.png",
+        label: "Framework",
+        value: "uni-app",
+      },
+    ],
+  },
+  {
     name: "我的书架",
     category: "阅读与思考",
     description: "我的读书笔记和推荐书单",
     image: "/assets/image/book-shelf.png",
     link: "https://book.guoxicheng.top/",
-  },
-  {
-    name: "基金净值分位",
-    category: "微信小程序",
-    description: "指数基金历史净值分位查询、当日预估收益展示",
-    image: "/assets/image/quantile-of-net-worth.png",
-    link: "https://fund.guoxicheng.top/",
-  },
-  {
-    name: "JSFullStack",
-    category: "知识与文档",
-    description: "JavaScript 全栈知识体系",
-    image: "/assets/image/js-fullstack-icon.png",
-    link: "https://js.guoxicheng.top",
-    source: "https://github.com/GuoXiCheng/JSFullStack",
+    source: "https://github.com/GuoXiCheng/book",
     badges: [
-      { url: "https://img.shields.io/github/stars/GuoXiCheng/JSFullStack", alt: "JSFullStack GitHub Star 数" },
+      { url: "https://img.shields.io/github/stars/GuoXiCheng/book", alt: "GitHub Star 数" },
       {
-        url: "https://img.shields.io/github/languages/top/GuoXiCheng/JSFullStack?cacheSeconds=300",
-        alt: "JSFullStack 仓库主要语言",
+        url: "https://img.shields.io/github/languages/top/GuoXiCheng/book?cacheSeconds=300",
+        alt: "仓库主要语言",
+      },
+    ],
+  },
+  {
+    name: "Knowledge Graph",
+    category: "知识与文档",
+    description: "个人知识库",
+    image: "/assets/image/js-fullstack-icon.png",
+    link: "https://knowledge.guoxicheng.top",
+    source: "https://github.com/GuoXiCheng/knowledge",
+    badges: [
+      { url: "https://img.shields.io/github/stars/GuoXiCheng/knowledge", alt: "GitHub Star 数" },
+      {
+        url: "https://img.shields.io/github/languages/top/GuoXiCheng/knowledge?cacheSeconds=300",
+        alt: "知识图谱 仓库主要语言",
       },
     ],
   },
@@ -39,29 +72,9 @@ const projects = [
     badges: [
       { url: "https://img.shields.io/github/stars/GuoXiCheng/TinyCRUD", alt: "TinyCRUD GitHub Star 数" },
       {
-        url: "https://img.shields.io/npm/dt/tiny-crud?label=npm%20downloads%20%28total%29",
-        alt: "TinyCRUD npm 累计下载量",
-      },
-      {
         url: "https://img.shields.io/github/languages/top/GuoXiCheng/TinyCRUD?cacheSeconds=300",
         alt: "TinyCRUD 仓库主要语言",
       },
-    ],
-  },
-  {
-    name: "SKIP",
-    category: "Android 应用",
-    description: "基于 Android 无障碍服务的自动跳过开屏广告 App",
-    image: "/assets/image/skip-docs/skip-icon.png",
-    link: "https://skip.guoxicheng.top",
-    source: "https://github.com/GuoXiCheng/SKIP",
-    badges: [
-      { url: "https://img.shields.io/github/stars/GuoXiCheng/SKIP", alt: "SKIP GitHub Star 数" },
-      {
-        url: "https://img.shields.io/github/downloads/GuoXiCheng/SKIP/total?label=downloads%20%28total%29",
-        alt: "SKIP GitHub Releases 累计下载量",
-      },
-      { url: "https://img.shields.io/github/languages/top/GuoXiCheng/SKIP?cacheSeconds=300", alt: "SKIP 仓库主要语言" },
     ],
   },
 ];
@@ -87,7 +100,13 @@ const projects = [
         <h3>{{ project.name }}</h3>
         <p class="project-description">{{ project.description }}</p>
         <div v-if="project.badges" class="project-badges">
-          <img v-for="badge in project.badges" :key="badge.url" :src="badge.url" :alt="badge.alt" loading="lazy" />
+          <template v-for="badge in project.badges" :key="badge.url">
+            <span v-if="badge.logo" class="badge-with-logo" role="img" :aria-label="badge.alt">
+              <span class="badge-label"><img :src="badge.logo" alt="" loading="lazy" />{{ badge.label }}</span>
+              <span class="badge-value">{{ badge.value }}</span>
+            </span>
+            <img v-else :src="badge.url" :alt="badge.alt" loading="lazy" />
+          </template>
         </div>
         <div class="project-links">
           <a :href="project.link" target="_blank" rel="noopener noreferrer"> 访问项目 </a>
@@ -203,6 +222,39 @@ const projects = [
 
 .project-badges img {
   max-width: 100%;
+}
+
+.badge-with-logo {
+  display: inline-flex;
+  overflow: hidden;
+  height: 20px;
+  border-radius: 3px;
+  color: #fff;
+  font:
+    11px Verdana,
+    Geneva,
+    sans-serif;
+}
+
+.badge-label,
+.badge-value {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 5px;
+}
+
+.badge-label {
+  gap: 4px;
+  background: #555;
+}
+
+.badge-label img {
+  width: 14px;
+  height: 14px;
+}
+
+.badge-value {
+  background: #2b9939;
 }
 
 .project-links {
